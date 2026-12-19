@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Política de privacidade | Eduardo Martino</title>
+    <meta
+      name="description"
+      content="Como o site eduardomf.com coleta, usa e protege seus dados pessoais, conforme a LGPD."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://eduardomf.com/privacidade/" />
+    <link rel="icon" href="/logo-em.png" />
+    <meta name="theme-color" content="#3a5040" />
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1768467034458894');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1768467034458894&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+
+    <!-- Meta Pixel: evento Lead em links de WhatsApp e no envio do formulário de orçamento -->
+    <script>
+    (function () {
+      var WHATSAPP_RE = /wa\.me|api\.whatsapp\.com|whatsapp\.com/i;
+      function trackLead() {
+        if (typeof window.fbq === 'function') window.fbq('track', 'Lead');
+      }
+      // Um único listener no document: pega também links renderizados depois pelo React.
+      // Não chama preventDefault, então o link abre o WhatsApp normalmente.
+      document.addEventListener('click', function (event) {
+        var link = event.target && event.target.closest ? event.target.closest('a') : null;
+        if (link && WHATSAPP_RE.test(link.getAttribute('href') || '')) trackLead();
+      });
+      // O submit só dispara com os campos obrigatórios preenchidos
+      document.addEventListener('submit', function () {
+        trackLead();
+      });
+    })();
+    </script>
+
+    <style>
+      /* Mesmas fontes e cores do site principal (src/index.css) */
+      @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+      :root {
+        --military-green: #3a5040;
+        --emerald-light: #6ee7b7;
+        --text: #ffffff;
+        --text-faded: #d1d5db;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: 'Montserrat', system-ui, sans-serif;
+        line-height: 1.7;
+        color: var(--text-faded);
+        background: linear-gradient(to top, #000, var(--military-green)) fixed;
+      }
+
+      .top {
+        max-width: 46rem;
+        margin: 0 auto;
+        padding: 1.25rem 1.25rem 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .top img { width: 44px; height: 44px; }
+
+      .back {
+        color: var(--emerald-light);
+        font-weight: 600;
+        text-decoration: none;
+        padding: 0.6rem 0.9rem;
+        border: 1px solid rgba(110, 231, 183, 0.4);
+        border-radius: 999px;
+      }
+
+      .back:hover { background: rgba(110, 231, 183, 0.1); }
+
+      a:focus-visible { outline: 2px solid var(--emerald-light); outline-offset: 3px; }
+
+      main {
+        max-width: 46rem;
+        margin: 0 auto;
+        padding: 2.5rem 1.25rem 4rem;
+      }
+
+      h1 {
+        color: var(--text);
+        font-size: clamp(1.9rem, 6vw, 2.6rem);
+        line-height: 1.2;
+        margin: 0 0 0.5rem;
+      }
+
+      .updated { margin: 0 0 2.5rem; font-size: 0.9rem; opacity: 0.8; }
+
+      h2 {
+        color: var(--text);
+        font-size: 1.2rem;
+        margin: 2.5rem 0 0.75rem;
+      }
+
+      p, li { margin: 0 0 0.9rem; }
+      ul { padding-left: 1.25rem; margin: 0 0 1rem; }
+      strong { color: var(--text); }
+      main a { color: var(--emerald-light); }
+
+      footer {
+        text-align: center;
+        padding: 1.5rem;
+        background-color: rgba(0, 0, 0, 0.5);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <a class="back" href="/">← Voltar ao site</a>
+      <img src="/logo-em.png" alt="Logo Eduardo Martino" width="44" height="44" />
+    </header>
+
+    <main>
+      <h1>Política de privacidade</h1>
+      <p class="updated">Atualizada em 19/12/2026</p>
+
+      <p>
+        Esta página explica, em linguagem simples, quais dados o site eduardomf.com coleta,
+        para que eles servem e como você pode exercer seus direitos, conforme a Lei Geral de
+        Proteção de Dados (LGPD, Lei nº 13.709/2018).
+      </p>
+
+      <h2>Quem é o responsável pelos seus dados</h2>
+      <p>
+        O responsável é <strong>Eduardo Martino</strong>, desenvolvedor, dono do site
+        <a href="https://eduardomf.com/">eduardomf.com</a>.
+      </p>
+
+      <h2>Quais dados são coletados</h2>
+      <ul>
+        <li>
+          <strong>Dados que você envia no formulário:</strong> nome, profissão ou nicho e a
+          mensagem com o que você precisa. O formulário abre o WhatsApp com esses dados já
+          escritos, e eles só são enviados se você mandar a mensagem.
+        </li>
+        <li>
+          <strong>Dados de navegação:</strong> páginas visitadas, cliques, tipo de dispositivo e
+          navegador. Eles são coletados por cookies e pelo Pixel da Meta.
+        </li>
+      </ul>
+
+      <h2>Para que os dados são usados</h2>
+      <ul>
+        <li>Responder seus pedidos de orçamento.</li>
+        <li>Medir e melhorar os anúncios e o próprio site.</li>
+      </ul>
+
+      <h2>Com quem os dados são compartilhados</h2>
+      <p>
+        Os dados de navegação são compartilhados com a <strong>Meta</strong> (Facebook e
+        Instagram) para medir e otimizar anúncios. A conversa pelo WhatsApp acontece na
+        plataforma da Meta, que segue a própria política de privacidade.
+      </p>
+      <p><strong>Seus dados não são vendidos.</strong></p>
+
+      <h2>Cookies</h2>
+      <p>
+        Cookies são pequenos arquivos guardados no seu navegador. Este site usa cookies da Meta
+        para saber quais anúncios trouxeram visitas e quais páginas foram vistas.
+      </p>
+      <p>
+        Você pode bloquear ou apagar cookies nas configurações do seu navegador. Também pode
+        ajustar como a Meta usa seus dados para anúncios em
+        <a href="https://www.facebook.com/settings?tab=ads" rel="noopener" target="_blank">facebook.com/settings?tab=ads</a>.
+      </p>
+
+      <h2>Seus direitos</h2>
+      <p>Pelo artigo 18 da LGPD, você pode pedir, a qualquer momento:</p>
+      <ul>
+        <li>confirmação de que seus dados são tratados e acesso a eles;</li>
+        <li>correção de dados incompletos, errados ou desatualizados;</li>
+        <li>anonimização, bloqueio ou eliminação de dados desnecessários ou tratados em desacordo com a lei;</li>
+        <li>portabilidade dos dados para outro fornecedor;</li>
+        <li>eliminação dos dados tratados com o seu consentimento;</li>
+        <li>informação sobre com quem seus dados foram compartilhados;</li>
+        <li>informação sobre a possibilidade de não dar consentimento e o que isso implica;</li>
+        <li>revogação do consentimento.</li>
+      </ul>
+      <p>
+        Para fazer qualquer um desses pedidos, mande uma mensagem pelo contato abaixo. A
+        resposta vem pelo mesmo canal.
+      </p>
+
+      <h2>Por quanto tempo os dados ficam guardados</h2>
+      <p>
+        Os dados ficam guardados apenas pelo tempo necessário para as finalidades descritas
+        acima. Depois disso, são apagados.
+      </p>
+
+      <h2>Contato</h2>
+      <p>
+        WhatsApp:
+        <a href="https://wa.me/5531987263618" rel="noopener" target="_blank">(31) 98726-3618</a>
+      </p>
+    </main>
+
+    <footer>Feito com ❤️ por Eduardo Martino.</footer>
+  </body>
+</html>

@@ -26,6 +26,19 @@ main {
   margin-top: auto; /* Garante que o footer fique no final da página */
 }
 
+/* Link discreto para a política de privacidade */
+.app-footer-link {
+  margin-left: 0.75rem;
+  color: inherit;
+  opacity: 0.75;
+  font-size: 0.8rem;
+}
+
+.app-footer-link:hover,
+.app-footer-link:focus-visible {
+  opacity: 1;
+}
+
 /* Estilos de seção comuns */
 section {
   /* Espaçamento interno (vertical, horizontal) */

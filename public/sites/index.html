@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Site profissional para o seu negócio | Eduardo Martino</title>
+    <meta
+      name="description"
+      content="Seu negócio aparece no Google, mas não tem site? Eu monto uma proposta de site pronta para você ver antes de decidir. Peça pelo WhatsApp, sem compromisso."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://eduardomf.com/sites/" />
+    <link rel="icon" href="/logo-em.png" />
+    <meta name="theme-color" content="#13241a" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://eduardomf.com/sites/" />
+    <meta property="og:title" content="Site profissional para o seu negócio" />
+    <meta property="og:description" content="Veja uma proposta do seu site pronta antes de decidir. Sem compromisso." />
+    <meta property="og:image" content="https://eduardomf.com/og-image.jpg" />
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1768467034458894');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1768467034458894&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+
+    <!-- Meta Pixel: evento Lead em links de WhatsApp e no envio do formulário de orçamento -->
+    <script>
+    (function () {
+      var WHATSAPP_RE = /wa\.me|api\.whatsapp\.com|whatsapp\.com/i;
+      function trackLead() {
+        if (typeof window.fbq === 'function') window.fbq('track', 'Lead');
+      }
+      // Um único listener no document: pega também links renderizados depois pelo React.
+      // Não chama preventDefault, então o link abre o WhatsApp normalmente.
+      document.addEventListener('click', function (event) {
+        var link = event.target && event.target.closest ? event.target.closest('a') : null;
+        if (link && WHATSAPP_RE.test(link.getAttribute('href') || '')) trackLead();
+      });
+      // O submit só dispara com os campos obrigatórios preenchidos
+      document.addEventListener('submit', function () {
+        trackLead();
+      });
+    })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap"
+    />
+
+    <style>
+      :root {
+        --forest: #13241a;   /* fundo escuro principal */
+        --moss: #3a5040;     /* verde militar da marca */
+        --mint: #6ee7b7;     /* ação em fundo escuro */
+        --sage: #e9f0ea;     /* fundo claro */
+        --ink: #10201a;      /* texto em fundo claro */
+        --pine: #1f5c41;     /* ação e links em fundo claro */
+        --fog: #c4d3c9;      /* texto secundário em fundo escuro */
+        --stone: #4a5a50;    /* texto secundário em fundo claro */
+        --radius: 18px;
+        --wrap: 68rem;
+      }
+
+      * { box-sizing: border-box; }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        margin: 0;
+        font-family: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        font-size: 1.0625rem;
+        line-height: 1.6;
+        color: #fff;
+        background: var(--forest);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      img { max-width: 100%; display: block; }
+
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid var(--mint);
+        outline-offset: 3px;
+      }
+
+      .light a:focus-visible,
+      .light summary:focus-visible { outline-color: var(--pine); }
+
+      .wrap {
+        width: 100%;
+        max-width: var(--wrap);
+        margin: 0 auto;
+        padding: 0 1.25rem;
+      }
+
+      h1, h2, h3 {
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        margin: 0;
+      }
+
+      h2 { font-size: clamp(1.85rem, 6.5vw, 2.75rem); max-width: 22ch; }
+      h3 { font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.01em; }
+
+      p { margin: 0; }
+
+      section { padding: 4.5rem 0; }
+
+      .dark { background: var(--forest); color: #fff; }
+      .light { background: var(--sage); color: var(--ink); }
+
+      .lead { font-size: 1.15rem; max-width: 36rem; }
+      .dark .lead { color: var(--fog); }
+      .light .lead { color: var(--stone); }
+
+      .section-head { display: grid; gap: 1rem; margin-bottom: 2.5rem; }
+
+      /* ---------- Botões ---------- */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        min-height: 3.5rem;
+        padding: 0.9rem 1.6rem;
+        border-radius: 999px;
+        border: 0;
+        font: inherit;
+        font-weight: 700;
+        font-size: 1.1rem;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 0.12s ease, background-color 0.15s ease;
+      }
+
+      .btn:active { transform: scale(0.97); }
+      .btn svg { width: 1.3rem; height: 1.3rem; flex: none; }
+
+      .btn-mint { background: var(--mint); color: var(--ink); }
+      .btn-mint:hover { background: #8ff0c9; }
+
+      .btn-pine { background: var(--pine); color: #fff; }
+      .btn-pine:hover { background: #18492f; }
+
+      .btn-outline {
+        background: transparent;
+        color: var(--mint);
+        box-shadow: inset 0 0 0 2px rgba(110, 231, 183, 0.55);
+      }
+      .btn-outline:hover { background: rgba(110, 231, 183, 0.1); }
+
+      /* ---------- Topo ---------- */
+      .topbar { padding: 1rem 0; }
+      .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        color: #fff;
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      .brand img { width: 40px; height: 40px; }
+
+      .topbar-link { color: var(--fog); font-size: 0.95rem; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        padding: 1.5rem 0 4rem;
+        background:
+          radial-gradient(120% 70% at 100% 0%, rgba(58, 80, 64, 0.9), transparent 60%),
+          var(--forest);
+      }
+
+      .hero .wrap { display: grid; gap: 3rem; align-items: center; }
+
+      .hero h1 {
+        font-size: clamp(2.35rem, 10vw, 4.4rem);
+        line-height: 1.02;
+        letter-spacing: -0.035em;
+        font-variation-settings: 'opsz' 96;
+        max-width: 13ch;
+      }
+
+      .hero .lead { margin-top: 1.25rem; }
+
+      .hero-cta { margin-top: 2rem; display: grid; gap: 0.75rem; justify-items: start; }
+      .hero-cta small { color: var(--fog); font-size: 0.95rem; }
+
+      /* Ficha do negócio no mapa: o botão "Site" vazio se completa uma vez ao carregar */
+      .listing-stage { position: relative; max-width: 26rem; width: 100%; justify-self: center; margin-top: 3.5rem; }
+
+      .listing {
+        position: relative;
+        z-index: 2;
+        background: #fff;
+        color: #1d2a22;
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.55);
+      }
+
+      .map {
+        height: 9.5rem;
+        position: relative;
+        background-color: #dfe9df;
+        background-image:
+          linear-gradient(28deg, transparent 46%, #fff 46%, #fff 52%, transparent 52%),
+          linear-gradient(-62deg, transparent 63%, #fff 63%, #fff 67%, transparent 67%),
+          linear-gradient(90deg, transparent 30%, #f4f7f2 30%, #f4f7f2 33%, transparent 33%),
+          radial-gradient(circle at 82% 78%, #bfe0c8 0 18%, transparent 19%);
+      }
+
+      .map svg {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 2.6rem;
+        transform: translate(-50%, -80%);
+        filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.25));
+      }
+
+      .listing-body { padding: 1.1rem 1.25rem 1.35rem; }
+      .listing-name { font-weight: 800; font-size: 1.3rem; letter-spacing: -0.01em; }
+      .listing-meta { color: #5b6a61; font-size: 0.95rem; }
+      .listing-open { color: #1f7a4a; font-size: 0.95rem; font-weight: 600; margin-top: 0.2rem; }
+
+      .listing-actions { display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap; }
+
+      .chip {
+        display: inline-grid;
+        place-items: center;
+        min-height: 2.4rem;
+        padding: 0 1rem;
+        border-radius: 999px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        background: #eef3ef;
+        color: #1d2a22;
+      }
+
+      .chip-site {
+        position: relative;
+        background: transparent;
+        color: #8a958e;
+        box-shadow: inset 0 0 0 2px #c9d2cc;
+        border: 0;
+        animation: chip-fill 0.5s ease 1.4s forwards;
+      }
+
+      .chip-site .on,
+      .chip-site .off { grid-area: 1 / 1; transition: opacity 0.2s; }
+      .chip-site .on { opacity: 0; animation: show 0.3s ease 1.5s forwards; }
+      .chip-site .off { animation: hide 0.2s ease 1.4s forwards; }
+
+      @keyframes chip-fill {
+        to { background: var(--pine); color: #fff; box-shadow: inset 0 0 0 2px var(--pine); }
+      }
+      @keyframes show { to { opacity: 1; } }
+      @keyframes hide { to { opacity: 0; } }
+
+      /* Celular que sobe atrás da ficha quando o site "aparece" */
+      .listing-phone {
+        position: absolute;
+        z-index: 1;
+        right: -0.5rem;
+        top: -2.5rem;
+        width: 38%;
+        aspect-ratio: 9 / 18;
+        border-radius: 20px;
+        border: 5px solid #0d1a12;
+        background: #fff;
+        overflow: hidden;
+        transform: translateY(40%) rotate(6deg);
+        opacity: 0;
+        animation: phone-up 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 1.6s forwards;
+      }
+
+      @keyframes phone-up {
+        to { transform: translateY(-14%) rotate(6deg); opacity: 1; }
+      }
+
+      .listing-phone .ph-hero { height: 46%; background: var(--pine); padding: 18% 12% 0; }
+      .listing-phone .ph-hero b {
+        display: block;
+        height: 7px;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.9);
+        margin-bottom: 6px;
+      }
+      .listing-phone .ph-hero b + b { width: 70%; opacity: 0.6; }
+      .listing-phone .ph-hero i {
+        display: block;
+        width: 55%;
+        height: 12px;
+        border-radius: 99px;
+        background: var(--mint);
+        margin-top: 12px;
+      }
+      .listing-phone .ph-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 10px; }
+      .listing-phone .ph-row span { height: 34px; border-radius: 6px; background: #e3ece5; }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition: none !important; }
+        html { scroll-behavior: auto; }
+      }
+
+      /* ---------- Problema ---------- */
+      .problem .wrap { display: grid; gap: 1.25rem; }
+      .problem p { font-size: 1.15rem; color: var(--stone); max-width: 38rem; }
+
+      /* ---------- Como funciona (sequência real: 3 passos) ---------- */
+      .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; counter-reset: step; }
+
+      .steps li {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0 1.1rem;
+        counter-increment: step;
+      }
+
+      .steps li::before {
+        content: counter(step);
+        grid-row: span 2;
+        font-size: 3.6rem;
+        font-weight: 800;
+        line-height: 0.9;
+        color: var(--pine);
+        font-variation-settings: 'opsz' 96;
+        min-width: 2.2rem;
+      }
+
+      .steps p { color: var(--stone); margin-top: 0.35rem; }
+
+      .problem + .how { padding-top: 0; }
+      .how .divider { border: 0; border-top: 2px solid rgba(31, 92, 65, 0.18); margin: 0 0 4rem; }
+
+      /* ---------- Exemplos ---------- */
+      .examples-grid { display: grid; gap: 1.5rem; }
+
+      .example {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(196, 211, 201, 0.16);
+        border-radius: var(--radius);
+        padding: 1.25rem 1.25rem 1.5rem;
+        display: grid;
+        gap: 1.1rem;
+        margin: 0;
+      }
+
+      .example figcaption { display: grid; gap: 0.2rem; }
+      .example figcaption span { color: var(--fog); font-size: 0.95rem; }
+
+      /* Mockup em CSS: computador ao fundo, celular na frente.
+         As cores vêm de --brand, --soft e --accent em cada card. */
+      .mock { position: relative; aspect-ratio: 4 / 3; }
+
+      .mock-desktop {
+        position: absolute;
+        inset: 0 16% 12% 0;
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 16px 30px -12px rgba(0, 0, 0, 0.5);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .mock-bar { display: flex; gap: 4px; padding: 7px 8px; background: #e7ebe8; }
+      .mock-bar i { width: 7px; height: 7px; border-radius: 50%; background: #b9c2bc; }
+
+      .mock-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 6px 10px;
+        font-size: 0.6rem;
+        font-weight: 800;
+        color: var(--brand);
+      }
+      .mock-nav i { width: 36px; height: 9px; border-radius: 99px; background: var(--accent); }
+
+      .mock-hero {
+        flex: 1;
+        background: var(--soft);
+        padding: 10px;
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 10px;
+        align-items: center;
+      }
+      .mock-hero b { display: block; height: 8px; border-radius: 4px; background: var(--brand); margin-bottom: 5px; }
+      .mock-hero b + b { width: 75%; opacity: 0.5; }
+      .mock-hero em { display: block; width: 50%; height: 12px; border-radius: 99px; background: var(--accent); margin-top: 9px; }
+      .mock-hero .pic { height: 100%; min-height: 60px; border-radius: 8px; background: var(--brand); opacity: 0.85; }
+
+      .mock-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 8px 10px 10px; }
+      .mock-cards span { height: 22px; border-radius: 5px; background: var(--soft); }
+
+      .mock-phone {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 31%;
+        aspect-ratio: 9 / 18;
+        background: #fff;
+        border: 4px solid #0d1a12;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 16px 30px -10px rgba(0, 0, 0, 0.6);
+      }
+      .mock-phone .top-band { height: 42%; background: var(--brand); padding: 22% 12% 0; }
+      .mock-phone .top-band b { display: block; height: 6px; border-radius: 3px; background: #fff; margin-bottom: 5px; }
+      .mock-phone .top-band b + b { width: 65%; opacity: 0.6; }
+      .mock-phone .top-band em { display: block; width: 60%; height: 10px; border-radius: 99px; background: var(--accent); margin-top: 9px; }
+      .mock-phone .rows { display: grid; gap: 5px; padding: 8px; }
+      .mock-phone .rows span { height: 18px; border-radius: 4px; background: var(--soft); }
+
+      .tag-fict {
+        justify-self: start;
+        font-size: 0.85rem;
+        color: var(--fog);
+        border: 1px solid rgba(196, 211, 201, 0.3);
+        border-radius: 999px;
+        padding: 0.15rem 0.7rem;
+      }
+
+      /* ---------- Incluso ---------- */
+      .included-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+
+      .included-list li {
+        display: flex;
+        gap: 0.85rem;
+        align-items: flex-start;
+        font-size: 1.15rem;
+        font-weight: 600;
+        padding: 1rem 0;
+        border-bottom: 1px solid rgba(31, 92, 65, 0.16);
+      }
+
+      .included-list li span { display: block; font-weight: 400; font-size: 1rem; color: var(--stone); }
+
+      .included-list svg { flex: none; width: 1.6rem; height: 1.6rem; color: var(--pine); margin-top: 0.1rem; }
+
+      /* ---------- Planos ---------- */
+      .plans-grid { display: grid; gap: 1.25rem; }
+
+      .plan {
+        border-radius: var(--radius);
+        padding: 1.6rem 1.4rem;
+        background: linear-gradient(180deg, rgba(58, 80, 64, 0.55), rgba(58, 80, 64, 0.2));
+        border: 1px solid rgba(110, 231, 183, 0.22);
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .plan h3 { font-size: 1.5rem; }
+      .plan > p { color: var(--fog); }
+
+      .plan ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; }
+      .plan li { padding-left: 1.4rem; position: relative; }
+      .plan li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.55em;
+        width: 0.6rem;
+        height: 0.6rem;
+        border-radius: 50%;
+        background: var(--mint);
+      }
+
+      .plan .btn { margin-top: auto; width: 100%; font-size: 1rem; padding: 0.9rem 1rem; }
+
+      .plans-note { margin-top: 2rem; display: grid; gap: 0.5rem; color: var(--fog); max-width: 40rem; }
+      .plans-note strong { color: #fff; font-weight: 700; }
+
+      /* ---------- FAQ ---------- */
+      .faq-list { display: grid; gap: 0.75rem; max-width: 46rem; }
+
+      .faq-list details {
+        background: #fff;
+        border-radius: 14px;
+        padding: 0 1.2rem;
+      }
+
+      .faq-list summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        min-height: 3.75rem;
+        padding: 0.9rem 0;
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+
+      .faq-list summary::-webkit-details-marker { display: none; }
+
+      .faq-list summary::after {
+        content: '+';
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        background: var(--sage);
+        color: var(--pine);
+        font-size: 1.4rem;
+        font-weight: 600;
+        transition: transform 0.2s ease;
+      }
+
+      .faq-list details[open] summary::after { transform: rotate(45deg); }
+      .faq-list details p { padding: 0 0 1.2rem; color: var(--stone); }
+
+      /* ---------- Quem sou eu ---------- */
+      .about { padding-top: 0; }
+      .about .wrap { display: grid; gap: 1.5rem; align-items: center; }
+
+      .about img {
+        width: 9rem;
+        height: 9rem;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 4px solid #fff;
+        box-shadow: 0 0 0 2px var(--pine);
+      }
+
+      .about p { color: var(--stone); max-width: 38rem; margin-top: 0.75rem; }
+      .about a { color: var(--pine); font-weight: 700; }
+
+      /* ---------- Formulário ---------- */
+      .form-box {
+        display: grid;
+        gap: 1.1rem;
+        max-width: 34rem;
+      }
+
+      .field { display: grid; gap: 0.4rem; }
+      .field label { font-weight: 700; }
+
+      .field input,
+      .field textarea {
+        width: 100%;
+        font: inherit;
+        font-size: 1.05rem;
+        color: #fff;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(196, 211, 201, 0.35);
+        border-radius: 12px;
+        padding: 0.85rem 1rem;
+        min-height: 3.25rem;
+      }
+
+      .field textarea { min-height: 7.5rem; resize: vertical; }
+      .field input::placeholder,
+      .field textarea::placeholder { color: #8fa498; }
+
+      .field input:focus,
+      .field textarea:focus { border-color: var(--mint); }
+
+      .form-box .btn { width: 100%; margin-top: 0.4rem; }
+
+      /* ---------- Rodapé ---------- */
+      .footer {
+        background: #0c1810;
+        color: var(--fog);
+        padding: 2rem 0 2.5rem;
+        font-size: 0.95rem;
+      }
+      .footer .wrap { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; justify-content: space-between; }
+      .footer a { color: var(--fog); }
+
+      /* ---------- Botão flutuante de WhatsApp (celular) ---------- */
+      .float-wa {
+        position: fixed;
+        right: 1rem;
+        bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+        z-index: 50;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 3.5rem;
+        padding: 0 1.25rem;
+        border-radius: 999px;
+        background: var(--mint);
+        color: var(--ink);
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.55);
+      }
+      .float-wa svg { width: 1.4rem; height: 1.4rem; }
+
+      /* Espaço no fim para o botão flutuante não cobrir o rodapé */
+      .footer { padding-bottom: 6.5rem; }
+
+      /* ---------- Telas maiores ---------- */
+      @media (min-width: 720px) {
+        .steps { grid-template-columns: repeat(3, 1fr); }
+        .examples-grid { grid-template-columns: repeat(2, 1fr); }
+        .included-list { grid-template-columns: 1fr 1fr; column-gap: 2.5rem; }
+        .plans-grid { grid-template-columns: repeat(3, 1fr); }
+        .about .wrap { grid-template-columns: auto 1fr; gap: 2.5rem; }
+        .about img { width: 11rem; height: 11rem; }
+      }
+
+      @media (min-width: 960px) {
+        section { padding: 6.5rem 0; }
+        .hero { padding: 2.5rem 0 6.5rem; }
+        .hero .wrap { grid-template-columns: 1.15fr 1fr; }
+        .listing-stage { margin-top: 0; }
+        .examples-grid { grid-template-columns: repeat(3, 1fr); }
+        .float-wa { display: none; }
+        .footer { padding-bottom: 2.5rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Ícone de conversa reutilizado nos botões de WhatsApp -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="i-chat" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="11" fill="currentColor" />
+        <path fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m7 12.5 3.2 3.2L17 9" />
+      </symbol>
+    </svg>
+
+    <header class="topbar dark">
+      <div class="wrap">
+        <a class="brand" href="/">
+          <img src="/logo-em.png" alt="" width="40" height="40" />
+          Eduardo Martino
+        </a>
+        <a class="topbar-link" href="/">Ver portfólio</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1. Hero -->
+      <section class="hero dark" aria-labelledby="hero-title">
+        <div class="wrap">
+          <div>
+            <h1 id="hero-title">Seu negócio no Google merece um site profissional</h1>
+            <p class="lead">
+              Eu monto uma proposta do seu site, pronta e no ar, para você ver antes de decidir.
+              Para clínicas, consultórios, escritórios e outros negócios que ainda não têm site.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-mint" href="https://wa.me/5531987263618?text=Ol%C3%A1!%20Vi%20o%20an%C3%BAncio%20e%20quero%20ver%20uma%20proposta%20de%20site%20para%20o%20meu%20neg%C3%B3cio" target="_blank" rel="noopener">
+                <svg aria-hidden="true"><use href="#i-chat" /></svg>
+                Quero ver uma proposta
+              </a>
+              <small>Sem compromisso. A conversa é pelo WhatsApp.</small>
+            </div>
+          </div>
+
+          <div class="listing-stage" role="img" aria-label="Exemplo: ficha de um negócio no mapa que ganha um botão de site">
+            <div class="listing-phone" aria-hidden="true">
+              <div class="ph-hero"><b></b><b></b><i></i></div>
+              <div class="ph-row"><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="listing" aria-hidden="true">
+              <div class="map">
+                <svg viewBox="0 0 24 32"><path d="M12 0C5.4 0 0 5.3 0 11.9 0 20.8 12 32 12 32s12-11.2 12-20.1C24 5.3 18.6 0 12 0Z" fill="#1f5c41" /><circle cx="12" cy="12" r="4.5" fill="#fff" /></svg>
+              </div>
+              <div class="listing-body">
+                <p class="listing-name">Seu negócio</p>
+                <p class="listing-meta">Clínica, consultório ou escritório</p>
+                <p class="listing-open">Aberto agora</p>
+                <div class="listing-actions">
+                  <span class="chip">Rotas</span>
+                  <span class="chip">Ligar</span>
+                  <span class="chip chip-site"><span class="off">Sem site</span><span class="on">Site</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. O problema -->
+      <section class="problem light" aria-labelledby="problem-title">
+        <div class="wrap">
+          <h2 id="problem-title">Quem procura você no Google também procura seu site</h2>
+          <p>
+            Muita gente pesquisa antes de chamar. A pessoa encontra seu negócio no mapa, quer ver
+            serviços, fotos e como falar com você. Se não acha um site, volta para a lista e
+            chama outro que mostrou mais.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. Como funciona -->
+      <section class="how light" aria-labelledby="how-title">
+        <div class="wrap">
+          <hr class="divider" />
+          <div class="section-head">
+            <h2 id="how-title">Como funciona</h2>
+          </div>
+          <ol class="steps">
+            <li>
+              <h3>Você me conta sobre o negócio</h3>
+              <p>Pelo WhatsApp: o que você faz, para quem e como os clientes falam com você.</p>
+            </li>
+            <li>
+              <h3>Eu crio a proposta do seu site no ar</h3>
+              <p>Você recebe um link e vê o site funcionando no celular e no computador.</p>
+            </li>
+            <li>
+              <h3>Se gostar, publicamos</h3>
+              <p>O site vai para o endereço escolhido, com os ajustes que você pedir.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 4. Exemplos -->
+      <section class="examples dark" aria-labelledby="examples-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="examples-title">Exemplos de sites</h2>
+            <p class="lead">
+              Modelos de demonstração, feitos para negócios fictícios. A sua proposta é criada do
+              zero, com a cara do seu negócio.
+            </p>
+          </div>
+
+          <div class="examples-grid">
+            <!-- EXEMPLO 1 (clínica fictícia).
+                 Para trocar por captura real: substitua o <div class="mock">…</div> por
+                 <img src="/sites/exemplo-1.jpg" alt="Site de …, no computador e no celular" width="800" height="600" loading="lazy" />
+                 e coloque a imagem em public/sites/. -->
+            <figure class="example" style="--brand:#2c7380; --soft:#e2f0f1; --accent:#f0b44c;">
+              <div class="mock" aria-hidden="true">
+                <div class="mock-desktop">
+                  <div class="mock-bar"><i></i><i></i><i></i></div>
+                  <div class="mock-nav">Clínica Alvorada <i></i></div>
+                  <div class="mock-hero"><div><b></b><b></b><em></em></div><div class="pic"></div></div>
+                  <div class="mock-cards"><span></span><span></span><span></span></div>
+                </div>
+                <div class="mock-phone">
+                  <div class="top-band"><b></b><b></b><em></em></div>
+                  <div class="rows"><span></span><span></span><span></span></div>
+                </div>
+              </div>
+              <figcaption>
+                <h3>Clínica de fisioterapia</h3>
+                <span>Serviços, convênios, endereço e agendamento pelo WhatsApp.</span>
+              </figcaption>
+              <span class="tag-fict">Negócio fictício</span>
+            </figure>
+
+            <!-- EXEMPLO 2 (escritório de advocacia fictício). Troca: mesmo esquema do exemplo 1 (exemplo-2.jpg). -->
+            <figure class="example" style="--brand:#1f2b45; --soft:#eeebe4; --accent:#b38b4d;">
+              <div class="mock" aria-hidden="true">
+                <div class="mock-desktop">
+                  <div class="mock-bar"><i></i><i></i><i></i></div>
+                  <div class="mock-nav">Prado Advocacia <i></i></div>
+                  <div class="mock-hero"><div><b></b><b></b><em></em></div><div class="pic"></div></div>
+                  <div class="mock-cards"><span></span><span></span><span></span></div>
+                </div>
+                <div class="mock-phone">
+                  <div class="top-band"><b></b><b></b><em></em></div>
+                  <div class="rows"><span></span><span></span><span></span></div>
+                </div>
+              </div>
+              <figcaption>
+                <h3>Escritório de advocacia</h3>
+                <span>Áreas de atuação, sobre o escritório e contato direto.</span>
+              </figcaption>
+              <span class="tag-fict">Negócio fictício</span>
+            </figure>
+
+            <!-- EXEMPLO 3 (pet shop fictício). Troca: mesmo esquema do exemplo 1 (exemplo-3.jpg). -->
+            <figure class="example" style="--brand:#d9612f; --soft:#fdefe4; --accent:#2f8a57;">
+              <div class="mock" aria-hidden="true">
+                <div class="mock-desktop">
+                  <div class="mock-bar"><i></i><i></i><i></i></div>
+                  <div class="mock-nav">Pet Quintal <i></i></div>
+                  <div class="mock-hero"><div><b></b><b></b><em></em></div><div class="pic"></div></div>
+                  <div class="mock-cards"><span></span><span></span><span></span></div>
+                </div>
+                <div class="mock-phone">
+                  <div class="top-band"><b></b><b></b><em></em></div>
+                  <div class="rows"><span></span><span></span><span></span></div>
+                </div>
+              </div>
+              <figcaption>
+                <h3>Pet shop</h3>
+                <span>Banho e tosa, produtos, horários e como chegar.</span>
+              </figcaption>
+              <span class="tag-fict">Negócio fictício</span>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. O que está incluso -->
+      <section class="included light" aria-labelledby="included-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="included-title">O que está incluso</h2>
+          </div>
+          <ul class="included-list">
+            <li>
+              <svg aria-hidden="true"><use href="#i-check" /></svg>
+              <div>Site responsivo<span>Funciona bem no celular, no tablet e no computador.</span></div>
+            </li>
+            <li>
+              <svg aria-hidden="true"><use href="#i-check" /></svg>
+              <div>Botão de WhatsApp<span>O cliente fala com você em um toque.</span></div>
+            </li>
+            <li>
+              <svg aria-hidden="true"><use href="#i-check" /></svg>
+              <div>Visual personalizado<span>Com as cores, fotos e textos do seu negócio.</span></div>
+            </li>
+            <li>
+              <svg aria-hidden="true"><use href="#i-check" /></svg>
+              <div>Publicação online<span>Eu coloco o site no ar para você.</span></div>
+            </li>
+            <li>
+              <svg aria-hidden="true"><use href="#i-check" /></svg>
+              <div>Ajustes<span>Você pede as mudanças que quiser antes de publicar.</span></div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 6. Planos (sem valores) -->
+      <section class="plans dark" aria-labelledby="plans-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="plans-title">Planos</h2>
+            <p class="lead">Escolha pelo que você precisa. Dá para começar simples e crescer depois.</p>
+          </div>
+
+          <div class="plans-grid">
+            <article class="plan">
+              <h3>Essencial</h3>
+              <p>Para ter um site no ar sem se preocupar com endereço.</p>
+              <ul>
+                <li>Site no meu endereço (subdomínio)</li>
+                <li>Responsivo</li>
+                <li>Botão de WhatsApp</li>
+              </ul>
+              <a class="btn btn-outline" href="https://wa.me/5531987263618?text=Ol%C3%A1!%20Vi%20o%20an%C3%BAncio%20e%20quero%20ver%20uma%20proposta%20de%20site%20para%20o%20meu%20neg%C3%B3cio.%20Tenho%20interesse%20no%20plano%20Essencial." target="_blank" rel="noopener">
+                <svg aria-hidden="true"><use href="#i-chat" /></svg>
+                Quero o Essencial
+              </a>
+            </article>
+
+            <article class="plan">
+              <h3>Domínio próprio</h3>
+              <p>Para ter o endereço com o nome do seu negócio.</p>
+              <ul>
+                <li>Tudo do Essencial</li>
+                <li>No endereço do seu negócio, como seunegocio.com.br</li>
+              </ul>
+              <a class="btn btn-outline" href="https://wa.me/5531987263618?text=Ol%C3%A1!%20Vi%20o%20an%C3%BAncio%20e%20quero%20ver%20uma%20proposta%20de%20site%20para%20o%20meu%20neg%C3%B3cio.%20Tenho%20interesse%20no%20plano%20Dom%C3%ADnio%20pr%C3%B3prio." target="_blank" rel="noopener">
+                <svg aria-hidden="true"><use href="#i-chat" /></svg>
+                Quero o Domínio próprio
+              </a>
+            </article>
+
+            <article class="plan">
+              <h3>Domínio + SEO</h3>
+              <p>Para quem quer o site preparado para as buscas do Google.</p>
+              <ul>
+                <li>Tudo do Domínio próprio</li>
+                <li>Otimização para aparecer melhor nas buscas do Google</li>
+              </ul>
+              <a class="btn btn-outline" href="https://wa.me/5531987263618?text=Ol%C3%A1!%20Vi%20o%20an%C3%BAncio%20e%20quero%20ver%20uma%20proposta%20de%20site%20para%20o%20meu%20neg%C3%B3cio.%20Tenho%20interesse%20no%20plano%20Dom%C3%ADnio%20%2B%20SEO." target="_blank" rel="noopener">
+                <svg aria-hidden="true"><use href="#i-chat" /></svg>
+                Quero o Domínio + SEO
+              </a>
+            </article>
+          </div>
+
+          <div class="plans-note">
+            <p><strong>Os valores e condições de pagamento vão junto com a proposta do seu site, sem compromisso.</strong></p>
+            <p>Todos os planos têm garantia de satisfação. A otimização para buscas não garante uma posição específica no Google.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Perguntas frequentes -->
+      <section class="faq light" aria-labelledby="faq-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="faq-title">Perguntas frequentes</h2>
+          </div>
+          <div class="faq-list">
+            <details>
+              <summary>Quanto tempo leva?</summary>
+              <p>O prazo depende do que o seu site precisa e é informado junto com a proposta.</p>
+            </details>
+            <details>
+              <summary>O que eu preciso fornecer?</summary>
+              <p>
+                O básico do negócio: nome, serviços, endereço, horários e contatos. Se tiver logo e
+                fotos, ótimo. Se não tiver, a proposta usa imagens provisórias e a gente troca depois.
+              </p>
+            </details>
+            <details>
+              <summary>Como é o pagamento?</summary>
+              <p>
+                As condições de pagamento são apresentadas junto com a proposta. Existe opção à vista
+                com desconto.
+              </p>
+            </details>
+            <details>
+              <summary>Posso pedir alterações?</summary>
+              <p>
+                Pode. Você vê a proposta antes de decidir e pede os ajustes que quiser em textos,
+                cores e fotos.
+              </p>
+            </details>
+            <details>
+              <summary>Como funciona a garantia?</summary>
+              <p>Todo site tem garantia de satisfação. Os detalhes vão por escrito junto com a proposta.</p>
+            </details>
+            <details>
+              <summary>Preciso já ter um domínio?</summary>
+              <p>
+                Não. No plano Essencial, o site fica no meu endereço. Se quiser um endereço com o nome
+                do seu negócio, eu cuido disso nos planos com domínio próprio.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Quem sou eu -->
+      <section class="about light" aria-labelledby="about-title">
+        <div class="wrap">
+          <img src="/FotoEuElegante.jpeg" alt="Foto de Eduardo Martino" width="176" height="176" loading="lazy" />
+          <div>
+            <h2 id="about-title">Quem sou eu</h2>
+            <p>
+              Sou Eduardo Martino, desenvolvedor fullstack em Belo Horizonte. Crio sites para
+              pequenos negócios e profissionais autônomos. Você fala direto comigo, do primeiro
+              contato até o site no ar.
+            </p>
+            <p><a href="/">Conheça meu portfólio</a></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Formulário -->
+      <section class="contact dark" id="proposta" aria-labelledby="form-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="form-title">Peça sua proposta</h2>
+            <p class="lead">Conte um pouco sobre o negócio. A mensagem chega direto no meu WhatsApp.</p>
+          </div>
+
+          <form class="form-box" id="quote-form">
+            <div class="field">
+              <label for="f-name">Nome</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Seu nome" required />
+            </div>
+            <div class="field">
+              <label for="f-prof">Profissão ou nicho</label>
+              <input id="f-prof" name="profession" type="text" placeholder="Ex.: dentista, pet shop, advocacia" required />
+            </div>
+            <div class="field">
+              <label for="f-need">O que você precisa?</label>
+              <textarea id="f-need" name="need" placeholder="Ex.: quero um site simples para o meu consultório." required></textarea>
+            </div>
+            <button class="btn btn-mint" type="submit">
+              <svg aria-hidden="true"><use href="#i-chat" /></svg>
+              Enviar pelo WhatsApp
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <span>Eduardo Martino, desenvolvedor de software</span>
+        <a href="/privacidade/">Política de privacidade</a>
+      </div>
+    </footer>
+
+    <!-- 10. Botão flutuante (só no celular; some em telas grandes pelo CSS) -->
+    <a class="float-wa" href="https://wa.me/5531987263618?text=Ol%C3%A1!%20Vi%20o%20an%C3%BAncio%20e%20quero%20ver%20uma%20proposta%20de%20site%20para%20o%20meu%20neg%C3%B3cio" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+      <svg aria-hidden="true"><use href="#i-chat" /></svg>
+      WhatsApp
+    </a>
+
+    <script>
+      // Mesmo padrão do formulário da home: monta a mensagem e abre o WhatsApp.
+      // O evento Lead sai pelo listener de submit no <head>.
+      (function () {
+        var form = document.getElementById('quote-form');
+        function field(id) { return document.getElementById(id).value.trim(); }
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var text =
+            'Olá! Vi o anúncio e quero ver uma proposta de site para o meu negócio.\n\n' +
+            '*Nome:* ' + field('f-name') + '\n' +
+            '*Profissão/nicho:* ' + field('f-prof') + '\n' +
+            '*O que preciso:* ' + field('f-need');
+          window.open('https://wa.me/5531987263618?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
+        });
+      })();
+    </script>
+  </body>
+</html>

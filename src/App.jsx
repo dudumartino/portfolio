@@ -31,7 +31,10 @@ export default function App() {
       </main>
 
       {/* Rodapé simples */}
-      <footer className="app-footer">Feito com ❤️ por Eduardo Martino.</footer>
+      <footer className="app-footer">
+        Feito com ❤️ por Eduardo Martino.
+        <a className="app-footer-link" href="/privacidade/">Política de privacidade</a>
+      </footer>
     </div>
   );
 }
