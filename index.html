@@ -100,6 +100,44 @@
         ]
       }
     </script>
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1768467034458894');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1768467034458894&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+
+    <!-- Meta Pixel: evento Lead em links de WhatsApp e no envio do formulário de orçamento -->
+    <script>
+    (function () {
+      var WHATSAPP_RE = /wa\.me|api\.whatsapp\.com|whatsapp\.com/i;
+      function trackLead() {
+        if (typeof window.fbq === 'function') window.fbq('track', 'Lead');
+      }
+      // Um único listener no document: pega também links renderizados depois pelo React.
+      // Não chama preventDefault, então o link abre o WhatsApp normalmente.
+      document.addEventListener('click', function (event) {
+        var link = event.target && event.target.closest ? event.target.closest('a') : null;
+        if (link && WHATSAPP_RE.test(link.getAttribute('href') || '')) trackLead();
+      });
+      // O submit só dispara com os campos obrigatórios preenchidos
+      document.addEventListener('submit', function () {
+        trackLead();
+      });
+    })();
+    </script>
   </head>
   <body>
     <noscript>
